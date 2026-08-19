@@ -1,0 +1,15 @@
+app = "bctg"
+primary_region = "lax"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+
+  [[http_service.checks]]
+    path = "/api/v1/health"
+    method = "GET"
+    interval = "15s"
+    timeout = "5s"
